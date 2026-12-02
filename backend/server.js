@@ -278,7 +278,7 @@ app.get('/api/qr.png', async (req, res) => {
       }
     });
     res.setHeader('Content-Type', 'image/png');
-    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.setHeader('Cache-Control', 'no-store');
     return res.send(qrBuffer);
   } catch (err) {
     console.error('QR generation error:', err);
