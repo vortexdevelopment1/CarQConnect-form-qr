@@ -67,6 +67,10 @@ img {
   box-shadow: var(--shadow);
 }
 
+.survey-wrapper--single {
+  max-width: 620px;
+}
+
 .survey-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -280,7 +284,11 @@ img {
     padding: 36px;
   }
 
-  .survey-grid {
+  .survey-wrapper--single {
+  max-width: 620px;
+}
+
+.survey-grid {
     grid-template-columns: 1.45fr 1fr;
     gap: 36px;
   }

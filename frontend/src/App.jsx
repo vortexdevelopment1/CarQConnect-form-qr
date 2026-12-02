@@ -210,6 +210,10 @@ export default function App() {
   const [popup, setPopup] = useState(null); // { mode: 'success' | 'duplicate', firstName?: string }
   const [shareFeedback, setShareFeedback] = useState('');
 
+  const isQrScan =
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('source') === 'qr';
+
   const submitBtnRef = useRef(null);
   const doneBtnRef = useRef(null);
   const modalRef = useRef(null);
@@ -505,8 +509,14 @@ export default function App() {
 
   return (
     <main className="survey-page">
-      <section className="survey-wrapper" aria-labelledby="survey-heading">
-        <div className="survey-grid">
+      <section
+        className={`survey-wrapper ${isQrScan ? 'survey-wrapper--single' : ''}`}
+        aria-labelledby="survey-heading"
+      >
+        <div
+          className="survey-grid"
+          style={isQrScan ? { gridTemplateColumns: '1fr' } : undefined}
+        >
           <div>
             <div className="survey-brand">
               <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -660,32 +670,34 @@ export default function App() {
             </form>
           </div>
 
-          <aside className="qr-card">
-            <h2>Scan to open this survey on any phone</h2>
-            <div className="qr-image-wrap">
-              <img
-                src={`${API_BASE}/api/qr.png`}
-                alt="QR code for carQconnect survey"
-                width="210"
-                height="210"
-              />
-            </div>
-            <div className="qr-actions">
-              <button type="button" className="btn btn-outline" onClick={handleCopyLink}>
-                Copy link
-              </button>
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={handleDownloadQrCard}
-              >
-                Download QR
-              </button>
-            </div>
-            <p className="copy-feedback" role="status" aria-live="polite">
-              {copyFeedback}
-            </p>
-          </aside>
+          {!isQrScan && (
+            <aside className="qr-card">
+              <h2>Scan to open this survey on any phone</h2>
+              <div className="qr-image-wrap">
+                <img
+                  src={`${API_BASE}/api/qr.png`}
+                  alt="QR code for carQconnect survey"
+                  width="210"
+                  height="210"
+                />
+              </div>
+              <div className="qr-actions">
+                <button type="button" className="btn btn-outline" onClick={handleCopyLink}>
+                  Copy link
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={handleDownloadQrCard}
+                >
+                  Download QR
+                </button>
+              </div>
+              <p className="copy-feedback" role="status" aria-live="polite">
+                {copyFeedback}
+              </p>
+            </aside>
+          )}
         </div>
       </section>
 

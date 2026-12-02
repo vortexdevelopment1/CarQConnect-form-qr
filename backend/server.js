@@ -265,10 +265,11 @@ app.post('/api/register', registerLimiter, (req, res) => {
   }
 });
 
-// Public API: Generate QR code PNG for BASE_URL
+// Public API: Generate QR code PNG for BASE_URL?source=qr
 app.get('/api/qr.png', async (req, res) => {
   try {
-    const qrBuffer = await QRCode.toBuffer(BASE_URL, {
+    const qrTargetUrl = `${BASE_URL}?source=qr`;
+    const qrBuffer = await QRCode.toBuffer(qrTargetUrl, {
       type: 'png',
       width: 400,
       margin: 2,
