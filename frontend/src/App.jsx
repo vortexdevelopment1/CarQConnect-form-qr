@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 
-const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+const API_BASE = (
+  import.meta.env.VITE_API_URL || 'https://carqconnect-form-qr.onrender.com'
+).replace(/\/+$/, '');
 
 const CONFETTI_COLORS = ['#F97316', '#FDBA74', '#20252D', '#16A34A'];
 const CONFETTI_PIECES = Array.from({ length: 30 }, (_, i) => ({
